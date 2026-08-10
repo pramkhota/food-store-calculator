@@ -1,0 +1,36 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Order {
+  id             Int         @id @default(autoincrement())
+  subTotal       Float       
+  discountTotal  Float       
+  vatAmount      Float       @default(0)
+  grandTotal     Float       
+  isMember       Boolean     
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           Int    @id @default(autoincrement())
+  orderId      Int
+  productId    String 
+  productName  String 
+  quantity     Int
+  unitPrice    Float
+  totalPrice   Float
+  Order        Order  @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}

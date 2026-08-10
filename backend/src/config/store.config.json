@@ -1,0 +1,50 @@
+{
+  "store_settings": {
+    "enable_vat": true,
+    "vat_percentage": 7
+  },
+  "products": [
+    { "id": "P_ESP", "name": "Hot Espresso", "price": 60, "tags": ["beverage", "coffee"] },
+    { "id": "P_AMC", "name": "Iced Americano", "price": 70, "tags": ["beverage", "coffee", "iced"] },
+    { "id": "P_LAT", "name": "Iced Latte", "price": 80, "tags": ["beverage", "coffee", "iced"] },
+    { "id": "P_MAT", "name": "Matcha Frappe", "price": 120, "tags": ["beverage", "frappe"] },
+    { "id": "P_CRS", "name": "Butter Croissant", "price": 65, "tags": ["bakery"] },
+    { "id": "P_CHC", "name": "Chocolate Cake", "price": 100, "tags": ["bakery", "cake"] },
+    { "id": "P_STC", "name": "Strawberry Cheesecake", "price": 120, "tags": ["bakery", "cake"] },
+    { "id": "P_H2O", "name": "Mineral Water", "price": 20, "tags": [] },
+    { "id": "P_COKE", "name": "Coca Cola", "price": 25, "tags": [] }
+  ],
+  "campaigns": [
+    {
+      "id": "C_MIX_MATCH",
+      "type": "BUNDLE",
+      "allow_ontop": false,
+      "conditions": { "match_tags": ["beverage", "bakery"], "min_quantity": 2 },
+      "discount_percentage": 10,
+      "description": "Mix & Match: Buy any 2 Beverages or Bakery for 10% OFF!"
+    },
+    {
+      "id": "C_FRAPPE",
+      "type": "BUNDLE",
+      "allow_ontop": false,
+      "conditions": { "match_tags": ["frappe"], "min_quantity": 2 },
+      "discount_percentage": 15,
+      "description": "Frappe Lovers: Buy 2 Frappes get 15% OFF!"
+    },
+    {
+      "id": "C_CAKE_PARTY",
+      "type": "BUNDLE",
+      "allow_ontop": false,
+      "conditions": { "match_tags": ["cake"], "min_quantity": 3 },
+      "discount_percentage": 20,
+      "description": "Cake Party: Buy 3 cakes to get 20% OFF!"
+    },
+    {
+      "id": "C_MEMBER_10",
+      "type": "MEMBER",
+      "conditions": { "requires_member": true },
+      "discount_percentage": 10,
+      "description": "Members get 10% OFF on all items!"
+    }
+  ]
+}
